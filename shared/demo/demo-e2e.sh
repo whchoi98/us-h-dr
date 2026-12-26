@@ -16,7 +16,8 @@ USE_MONGO="10.2.20.68"
 DBZ_INSTANCE="i-04fe68759e5519797"
 DSQL_PRIMARY_ID="h5tug4ovcrmqa7yo4vnygjjavq"
 DSQL_LINKED_ID="fjtug4ovqc7sdjfbkyoezgoclm"
-MSK_REPLICATOR_ARN="arn:aws:kafka:us-east-1:061525506239:replicator/dr-lab-usw-to-use-v8/080c3171-a4e3-4f36-a4c5-62edc04954aa-3"
+ACCOUNT_ID=$(aws sts get-caller-identity --query Account --output text)
+MSK_REPLICATOR_ARN="arn:aws:kafka:us-east-1:${ACCOUNT_ID}:replicator/dr-lab-usw-to-use-v8/080c3171-a4e3-4f36-a4c5-62edc04954aa-3"
 
 # ─────────────── Colors ───────────────
 R='\033[0;31m'; G='\033[0;32m'; Y='\033[1;33m'; B='\033[0;34m'; C='\033[0;36m'; M='\033[0;35m'

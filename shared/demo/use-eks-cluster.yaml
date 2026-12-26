@@ -26,7 +26,8 @@ vpc:
         id: "subnet-078991a06ea5d9f90"
 
 secretsEncryption:
-  keyARN: arn:aws:kms:us-east-1:061525506239:key/1f67d12c-0c48-4746-b259-2f6e1be6e9ac
+  # Fill the account id first: envsubst '$ACCOUNT_ID' < use-eks-cluster.yaml | eksctl create cluster -f -
+  keyARN: arn:aws:kms:us-east-1:${ACCOUNT_ID}:key/1f67d12c-0c48-4746-b259-2f6e1be6e9ac
 
 managedNodeGroups:
   - name: ng-main

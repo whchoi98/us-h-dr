@@ -170,10 +170,11 @@ npx cdk deploy OnpremVpcStack                 # Deploy by stack
 ### Deploy EKS + Apps (3 clusters)
 ```bash
 cd shared/demo
-# Create EKS clusters (parallel)
-eksctl create cluster -f onprem-eks-cluster.yaml
-eksctl create cluster -f usw-eks-cluster.yaml
-eksctl create cluster -f use-eks-cluster.yaml
+# Create EKS clusters (parallel); envsubst fills the account id in the KMS key ARN
+export ACCOUNT_ID=$(aws sts get-caller-identity --query Account --output text)
+envsubst '$ACCOUNT_ID' < onprem-eks-cluster.yaml | eksctl create cluster -f -
+envsubst '$ACCOUNT_ID' < usw-eks-cluster.yaml | eksctl create cluster -f -
+envsubst '$ACCOUNT_ID' < use-eks-cluster.yaml | eksctl create cluster -f -
 
 # Deploy LBC + sample app + CloudFront protection (all 3)
 bash scripts/deploy-lbc-and-app.sh
@@ -339,9 +340,11 @@ terraform apply -target=module.onprem_vpc     # 단계별 배포
 ### EKS + 앱 배포 (3개 클러스터)
 ```bash
 cd shared/demo
-eksctl create cluster -f onprem-eks-cluster.yaml   # 3개 병렬 생성 가능
-eksctl create cluster -f usw-eks-cluster.yaml
-eksctl create cluster -f use-eks-cluster.yaml
+export ACCOUNT_ID=$(aws sts get-caller-identity --query Account --output text)
+# envsubst가 KMS 키 ARN의 계정 ID를 채운다. 3개 병렬 생성 가능
+envsubst '$ACCOUNT_ID' < onprem-eks-cluster.yaml | eksctl create cluster -f -
+envsubst '$ACCOUNT_ID' < usw-eks-cluster.yaml | eksctl create cluster -f -
+envsubst '$ACCOUNT_ID' < use-eks-cluster.yaml | eksctl create cluster -f -
 bash scripts/deploy-lbc-and-app.sh                  # LBC + 앱 + CloudFront 일괄 배포
 ```
 
